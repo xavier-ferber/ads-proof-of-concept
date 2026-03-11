@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/expenseReports"
+    },
+    {
+      "path": "./apps/leaveRequests"
+    },
+    {
+      "path": "./apps/meetingRooms"
+    },
+    {
+      "path": "./apps/portal"
+    },
+    {
+      "path": "./libs/auth"
+    }
+  ]
+}

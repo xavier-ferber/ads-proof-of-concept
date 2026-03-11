@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: adsdemo
+      POSTGRES_USER: adsdemo
+      POSTGRES_PASSWORD: adsdemo
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adsdemo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/adsdemo
+      DB_USER: adsdemo
+      DB_PASSWORD: adsdemo
+      JWT_SECRET: ZGVtb1NlY3JldEtleVRoYXRJc0xvbmdFbm91Z2hGb3JIUzI1Ng==
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  portal:
+    build:
+      context: ./frontend
+      target: portal
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+  leave-requests:
+    build:
+      context: ./frontend
+      target: leave-requests
+    ports:
+      - "4201:80"
+    depends_on:
+      - backend
+
+  expense-reports:
+    build:
+      context: ./frontend
+      target: expense-reports
+    ports:
+      - "4202:80"
+    depends_on:
+      - backend
+
+  meeting-rooms:
+    build:
+      context: ./frontend
+      target: meeting-rooms
+    ports:
+      - "4203:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

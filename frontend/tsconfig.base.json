@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "importHelpers": true,
+    "isolatedModules": true,
+    "lib": ["es2022", "dom"],
+    "moduleResolution": "bundler",
+    "module": "preserve",
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022",
+    "paths": {
+      "leaveRequests/Routes": [
+        "apps/leaveRequests/src/app/remote-entry/entry.routes.ts"
+      ],
+      "expenseReports/Routes": [
+        "apps/expenseReports/src/app/remote-entry/entry.routes.ts"
+      ],
+      "meetingRooms/Routes": [
+        "apps/meetingRooms/src/app/remote-entry/entry.routes.ts"
+      ],
+      "@org/auth": ["libs/auth/src/index.ts"]
+    }
+  }
+}

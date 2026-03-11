@@ -1,0 +1,53 @@
+<div class="remote-page">
+  <div class="page-header">
+    <a routerLink="/" class="back-link">&larr; Retour au portail</a>
+    <h1>Note de frais</h1>
+    <p>Soumettez une dépense pour remboursement.</p>
+  </div>
+
+  @if (submitted()) {
+    <div class="success-card">
+      <p>Votre note de frais a été soumise avec succès.</p>
+      <button class="btn-secondary" (click)="reset()">Nouvelle note</button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form-card">
+      <div class="field">
+        <label for="description">Description</label>
+        <input id="description" type="text" formControlName="description" placeholder="Brève description de la dépense" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="amount">Montant (EUR)</label>
+          <input id="amount" type="number" formControlName="amount" min="0.01" step="0.01" placeholder="0.00" />
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" formControlName="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="category">Catégorie</label>
+        <select id="category" formControlName="category">
+          <option value="travel">Transport</option>
+          <option value="meals">Repas</option>
+          <option value="equipment">Matériel</option>
+          <option value="accommodation">Hébergement</option>
+          <option value="other">Autre</option>
+        </select>
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="loading() || form.invalid" class="btn-primary">
+          {{ loading() ? 'Envoi en cours...' : 'Soumettre la note' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

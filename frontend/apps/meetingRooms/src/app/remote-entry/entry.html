@@ -1,0 +1,62 @@
+<div class="remote-page">
+  <div class="page-header">
+    <a routerLink="/" class="back-link">&larr; Retour au portail</a>
+    <h1>Réservation de salle de réunion</h1>
+    <p>Réservez une salle pour votre réunion.</p>
+  </div>
+
+  @if (submitted()) {
+    <div class="success-card">
+      <p>Votre salle de réunion a été réservée avec succès.</p>
+      <button class="btn-secondary" (click)="reset()">Nouvelle réservation</button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form-card">
+      <div class="field">
+        <label for="title">Titre de la réunion</label>
+        <input id="title" type="text" formControlName="title" placeholder="Objet de la réunion" />
+      </div>
+
+      <div class="field">
+        <label for="roomId">Salle</label>
+        <select id="roomId" formControlName="roomId">
+          <option [value]="0" disabled>Sélectionnez une salle</option>
+          @for (room of rooms(); track room.id) {
+            <option [value]="room.id">{{ room.name }} (capacité : {{ room.capacity }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" formControlName="date" />
+        </div>
+        <div class="field">
+          <label for="startTime">Heure de début</label>
+          <input id="startTime" type="time" formControlName="startTime" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="durationMinutes">Durée</label>
+        <select id="durationMinutes" formControlName="durationMinutes">
+          <option [value]="30">30 minutes</option>
+          <option [value]="60">1 heure</option>
+          <option [value]="90">1h30</option>
+          <option [value]="120">2 heures</option>
+        </select>
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="loading() || form.invalid" class="btn-primary">
+          {{ loading() ? 'Réservation...' : 'Réserver la salle' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

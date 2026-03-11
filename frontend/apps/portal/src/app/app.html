@@ -1,0 +1,12 @@
+@if (authService.isAuthenticated()) {
+  <nav class="navbar">
+    <a routerLink="/" class="navbar__brand">Portail applicatif</a>
+    <div class="navbar__actions">
+      <span class="navbar__user">{{ authService.currentUser() }}</span>
+      <button class="navbar__logout" (click)="authService.logout()">Se déconnecter</button>
+    </div>
+  </nav>
+}
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

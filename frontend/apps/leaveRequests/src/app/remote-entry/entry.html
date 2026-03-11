@@ -1,0 +1,57 @@
+<div class="remote-page">
+  <div class="page-header">
+    <a routerLink="/" class="back-link">&larr; Retour au portail</a>
+    <h1>Demande de congé</h1>
+    <p>Soumettez une demande de congé pour approbation.</p>
+  </div>
+
+  @if (submitted()) {
+    <div class="success-card">
+      <p>Votre demande de congé a été soumise avec succès.</p>
+      <button class="btn-secondary" (click)="reset()">Nouvelle demande</button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form-card">
+      <div class="field">
+        <label for="employeeName">Nom de l'employé</label>
+        <input id="employeeName" type="text" formControlName="employeeName" placeholder="Nom complet" />
+      </div>
+
+      <div class="field">
+        <label for="leaveType">Type de congé</label>
+        <select id="leaveType" formControlName="leaveType">
+          <option value="annual">Congé annuel</option>
+          <option value="sick">Congé maladie</option>
+          <option value="personal">Congé personnel</option>
+          <option value="other">Autre</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="startDate">Date de début</label>
+          <input id="startDate" type="date" formControlName="startDate" />
+        </div>
+        <div class="field">
+          <label for="endDate">Date de fin</label>
+          <input id="endDate" type="date" formControlName="endDate" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">Notes <span class="optional">(facultatif)</span></label>
+        <textarea id="notes" formControlName="notes" rows="3" placeholder="Détails supplémentaires..."></textarea>
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="loading() || form.invalid" class="btn-primary">
+          {{ loading() ? 'Envoi en cours...' : 'Soumettre la demande' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>
